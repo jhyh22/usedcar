@@ -1,0 +1,31 @@
+// Add INSIDE match /databases/{database}/documents { ... }
+// Do not replace the existing rules. This is an additional collection only.
+match /usedcar_member_orders/{orderId} {
+  function orderOwner() {
+    return request.auth != null &&
+      exists(/databases/$(database)/documents/owners/$(request.auth.uid)) &&
+      get(/databases/$(database)/documents/owners/$(request.auth.uid)).data.enabled == true;
+  }
+  function memberOrderValid() {
+    let d = request.resource.data;
+    let v = get(/databases/$(database)/documents/usedcar_vehicles/$(d.vehicle_id)).data;
+    let p = get(/databases/$(database)/documents/usedcar_profiles/$(request.auth.uid)).data;
+    return d.keys().hasAll(['member_uid','vehicle_id','vehicle_name','member_name','message','status','created_at']) &&
+      d.keys().hasOnly(['member_uid','vehicle_id','vehicle_name','member_name','message','status','created_at']) &&
+      d.member_uid == request.auth.uid &&
+      d.vehicle_id is string && d.vehicle_id.size() > 0 && d.vehicle_id.size() <= 128 &&
+      orderId == request.auth.uid + '_' + d.vehicle_id &&
+      v.published == true && v.status in ['Available','Sourcing'] &&
+      d.vehicle_name is string && d.vehicle_name == v.name &&
+      d.member_name is string && d.member_name == p.full_name &&
+      d.message is string && d.message.size() <= 1000 &&
+      d.status == 'Pending' && d.created_at == request.time;
+  }
+  allow get: if orderOwner() || (request.auth != null &&
+    (resource == null ? orderId.matches('^' + request.auth.uid + '_[^/]+$') : resource.data.member_uid == request.auth.uid));
+  allow list: if orderOwner() || (request.auth != null && resource.data.member_uid == request.auth.uid);
+  allow create: if request.auth != null && memberOrderValid();
+  allow update: if orderOwner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+    request.resource.data.status in ['Pending','Confirmed','Completed','Cancelled'];
+  allow delete: if false;
+}
