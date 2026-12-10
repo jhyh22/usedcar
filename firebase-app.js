@@ -25,7 +25,7 @@
   ]);
   if(revision!==version||auth.currentUser?.uid!==user.uid)return;
   const owner=ownerResult.status==='fulfilled'&&ownerResult.value.data()?.enabled===true;
-  const admin=owner||(user.emailVerified&&managerResult.status==='fulfilled'&&managerResult.value.data()?.enabled===true);
+  const admin=owner||(managerResult.status==='fulfilled'&&managerResult.value.data()?.enabled===true);
   let profile=profileResult.status==='fulfilled'?getRow(profileResult.value):null;
   let profileError=profileResult.status==='rejected';
   if(profile&&user.emailVerified&&!profile.confirmed){
