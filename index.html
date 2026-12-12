@@ -18,7 +18,13 @@
 .password-link{display:block;width:auto!important;border:0;background:transparent;color:var(--ink);text-decoration:underline;margin:12px auto;padding:6px;font-size:12px}
 
 </style>
-</head>
+<style>
+.vehicle-image .photo-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;line-height:0}.vehicle-image .tag,.vehicle-image .photo-note{pointer-events:none}
+.detail-image{cursor:zoom-in}.detail-photo-stage{position:relative;touch-action:pan-y pinch-zoom}.detail-photo-stage .photo-arrow{position:absolute;top:50%;transform:translateY(-50%)}
+.photo-arrow{border:1px solid #ffffff88;background:#172b37dd;color:#fff;border-radius:50%;width:44px;height:44px;font-size:26px;cursor:pointer;display:grid;place-items:center;padding:0}.photo-arrow.prev{left:8px}.photo-arrow.next{right:8px}
+#photo-viewer{width:min(1200px,98vw);max-width:98vw;height:min(900px,95vh);height:min(900px,95dvh);max-height:95dvh;padding:12px;background:#101820;color:white;border:0;overflow:hidden}#photo-viewer[open]{display:flex;flex-direction:column;gap:8px}#photo-viewer::backdrop{background:#000d;backdrop-filter:none}.viewer-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.viewer-head strong{overflow-wrap:anywhere}.viewer-close,.viewer-expand{cursor:pointer}.viewer-close{background:#283642;color:white;border:1px solid #fff6;border-radius:6px;padding:8px 14px;min-height:44px}.viewer-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;touch-action:pan-y pinch-zoom;overflow:hidden}.viewer-stage img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;user-select:none;-webkit-user-drag:none}.viewer-stage .photo-arrow{position:absolute;top:50%;transform:translateY(-50%)}.viewer-footer{text-align:center;font-size:13px;color:#fff}.viewer-footer p{color:#fff;margin:2px 0}.gallery-controls button{min-height:44px}.viewer-expand{margin:6px 0}
+@media(max-width:600px){#photo-viewer{width:98vw;padding:8px}.detail-image{height:min(48vh,320px)}.photo-arrow{width:44px;height:44px}.viewer-head strong{font-size:14px}}
+</style><meta name="usedcar-version" content="20261213-gallery-1"></head>
 <body>
 <a class="skip" href="#collection">Skip to collection</a>
 <header><nav class="nav" aria-label="Main navigation"><a class="brand" href="#">KOREA → MYANMAR<span>PRE-OWNED COLLECTION</span></a><div class="links"><a href="#collection">Collection</a><a href="#process">Our process</a></div><a href="#inquiry" class="button">Order</a><div class="account-nav"><a class="button outline" href="qa.html" id="qa-nav" hidden>Q&amp;A Board</a><span id="session-status" aria-live="polite"></span><a class="button outline" href="admin.html" data-admin-link hidden>Admin dashboard</a><button id="account-open" class="button outline" type="button">Sign in</button><button id="account-join" class="button" type="button">Create account</button><button id="account-logout" class="button outline" type="button" hidden>Sign out</button></div></nav></header>
@@ -31,7 +37,7 @@
 <section id="process" class="process"><div class="eyebrow">A clearer way forward</div><h2>From discovery to decision.</h2><div class="steps"><div class="step"><b>01</b><h3>Tell us what matters.</h3><p>Choose a vehicle of interest and share your preferred model, budget and requirements.</p></div><div class="step"><b>02</b><h3>Know the vehicle.</h3><p>Explore both photos of each vehicle, then request verified specifications, condition information and a current quotation.</p></div><div class="step"><b>03</b><h3>Plan the journey.</h3><p>Request a separate one-container freight quote from Incheon to Laem Chabang. The buyer handles onward transport and import arrangements after arrival.</p></div></div></section>
 <section id="faq"><div class="section-top"><div><div class="eyebrow">Before you decide</div><h2>A few helpful answers.</h2></div><p>Clear information, from the first question to the handover.</p></div><details><summary>Are these vehicles already in stock?</summary><p>These three models are sourcing requests, not confirmed stock. Explore the uploaded photos now. Seller listings, mileage, condition and availability will be confirmed before purchase.</p></details><details><summary>What does the vehicle price include?</summary><p>Verified Korean seller asking prices will be displayed in KRW without added markup. Freight and other charges are quoted separately. A seller asking price is not a confirmed final purchase cost.</p></details><details><summary>Can all three cars travel in one container?</summary><p>One container is planned, subject to a professional loading assessment. A 40ft High Cube and a specialist rack may be needed; fit and safe securing have not yet been confirmed.</p></details><details><summary>Who handles transport after Laem Chabang?</summary><p>The buyer handles onward transport, customs clearance and import formalities after arrival. The exact port handover point and destination charges will be agreed in the quotation.</p></details></section>
 <section id="inquiry" class="contact"><div class="contact-copy"><h2>Vehicle order</h2><p>Select a vehicle and place your order. The Korean owner will confirm availability and price before purchase.</p></div><form id="inquiry-form"><label>Vehicle<select name="vehicle" id="vehicle-select" required><option value="">Select a vehicle</option></select></label><label>Message (optional)<textarea name="message" maxlength="1000" placeholder="Any additional requests"></textarea></label><button id="place-order" class="button" type="submit">Place order</button><p id="result" role="status" aria-live="polite"></p><div id="my-orders" hidden><h3>My orders</h3><div id="my-order-list"></div></div></form></section>
-<dialog id="vehicle-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span class="eyebrow">A closer look</span><button id="close-dialog" type="button" aria-label="Close vehicle details">✕</button></div><div id="detail-content"></div></dialog>
+<dialog id="photo-viewer" aria-labelledby="viewer-title"><div class="viewer-head"><strong id="viewer-title">Vehicle photos</strong><button class="viewer-close" id="viewer-close" type="button" aria-label="Close enlarged photo">Close ✕</button></div><div class="viewer-stage" id="viewer-stage"><img id="viewer-image" alt="" draggable="false"><button class="photo-arrow prev" id="viewer-prev" type="button" aria-label="Previous photo">‹</button><button class="photo-arrow next" id="viewer-next" type="button" aria-label="Next photo">›</button></div><div class="viewer-footer"><p id="viewer-counter" aria-live="polite"></p><p id="viewer-hint"></p></div></dialog><dialog id="vehicle-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span class="eyebrow">A closer look</span><button id="close-dialog" type="button" aria-label="Close vehicle details">✕</button></div><div id="detail-content"></div></dialog>
 <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title">
 <div class="dialog-top"><h2 id="account-title">Welcome back.</h2><button id="account-close" type="button" aria-label="Close account">✕</button></div>
 <div class="mode-tabs" role="group" aria-label="Account action"><button type="button" class="button outline" data-account-mode="login" aria-pressed="true">Sign in</button><button type="button" class="button outline" data-account-mode="signup" aria-pressed="false">Join</button></div>
@@ -52,8 +58,8 @@
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
-<script src="firebase-app.js"></script>
+<script src="firebase-config.js?v=20261213-gallery-1"></script>
+<script src="firebase-app.js?v=20261213-gallery-1"></script>
 <script>
 // R2 public custom domain, or public r2.dev URL. No API keys belong here.
 // Example: https://images.your-domain.com (replace with your own public domain).
@@ -110,34 +116,44 @@ function render(){
  for(const v of list){const article=document.createElement('article');article.className='card';
  article.innerHTML=`<div class="vehicle-image"><img src="${escapeHTML(imageURL(v.image,v.r2Key))}" alt="${escapeHTML(v.imageAlt||v.name)}" loading="lazy" width="900" height="520"><span class="tag">${escapeHTML(v.status||'Sourcing')}</span>${v.illustration&&!usesR2(v)?'<span class="photo-note">ILLUSTRATION · ACTUAL PHOTOS PENDING</span>':''}</div><div class="card-body"><div class="card-kicker">${escapeHTML(v.year)} / ${escapeHTML(v.type)}</div><h3>${escapeHTML(v.name)}</h3><div class="spec-list"><span>${escapeHTML(v.color)}</span><span>${escapeHTML(v.engine)}</span></div><p>${escapeHTML(v.description)}</p><div class="specs"><span>${escapeHTML(mileage(v))}</span><span>South Korea</span></div><div class="price">${escapeHTML(price(v))}</div><div class="price-note">Vehicle only · freight quoted separately</div><div class="card-actions"><button type="button" class="button outline">View details</button><a class="button" href="#inquiry">Order</a></div></div>`;
  fallbackImage(article.querySelector('img'),v.image);
- article.querySelector('button').addEventListener('click',e=>showDetails(v,e.currentTarget));
+ article.querySelector('.card-actions button').addEventListener('click',e=>showDetails(v,e.currentTarget));
+ const cover=article.querySelector('.vehicle-image img'),open=document.createElement('button');open.type='button';open.className='photo-open';open.setAttribute('aria-label','Enlarge '+v.name+' photos');cover.before(open);open.append(cover);open.onclick=()=>openPhotoViewer(v,0,open);
  article.querySelector('.card-actions a').addEventListener('click',e=>{e.preventDefault();choose(v)});$('vehicles').append(article);
  }
  $('inventory-count').textContent=`${list.length} of ${vehicles.length} vehicles · Collection`;$('empty').hidden=list.length>0;
 }
+let activeGallery=null,detailGallery=null;
+const photoIndex=(i,n)=>n>0?((i%n)+n)%n:0;
+const swipeDirection=(dx,dy)=>Math.abs(dx)>=45&&Math.abs(dx)>Math.abs(dy)*1.4?(dx<0?1:-1):0;
+function vehiclePhotos(v){
+ const list=[{key:v.r2Key,image:v.image,alt:v.imageAlt||v.name},...(Array.isArray(v.photos)?v.photos:[])],seen=new Set();
+ return list.filter(p=>p&&typeof p==='object').map((p,i)=>({url:imageURL(p.image||v.image,p.key),alt:p.alt||v.name+' photo '+(i+1),illustration:!p.key&&!!v.illustration&&!p.image})).filter(p=>p.url&&!seen.has(p.url)&&seen.add(p.url));
+}
+function attachSwipe(node,move){let start=null;node.addEventListener('touchstart',e=>{start=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});node.addEventListener('touchmove',e=>{if(e.touches.length!==1)start=null},{passive:true});node.addEventListener('touchcancel',()=>{start=null},{passive:true});node.addEventListener('touchend',e=>{if(!start||e.touches.length||!e.changedTouches.length){start=null;return}const t=e.changedTouches[0],d=swipeDirection(t.clientX-start.x,t.clientY-start.y);start=null;if(d)move(d)},{passive:true})}
+function renderViewer(){const g=activeGallery;if(!g)return;const p=g.photos[g.index],img=$('viewer-image');$('viewer-title').textContent=g.vehicle.name||'Vehicle photos';$('viewer-counter').textContent=(g.index+1)+' / '+g.photos.length;$('viewer-prev').hidden=$('viewer-next').hidden=g.photos.length<2;$('viewer-hint').textContent=p.illustration?'Illustration — actual photo unavailable':g.photos.length>1?'Swipe or use the arrow keys':'Vehicle photo';img.alt=p.alt;img.onerror=()=>{$('viewer-hint').textContent='Photo unavailable. Please try another photo.';img.removeAttribute('src')};img.src=p.url;}
+function moveViewer(d){if(!activeGallery)return;activeGallery.index=photoIndex(activeGallery.index+d,activeGallery.photos.length);renderViewer()}
+function openPhotoViewer(v,index,trigger){const photos=vehiclePhotos(v);if(!photos.length)return;activeGallery={vehicle:v,photos,index:photoIndex(index,photos.length),trigger};renderViewer();$('photo-viewer').showModal();$('viewer-close').focus({preventScroll:true})}
+$('viewer-prev').onclick=()=>moveViewer(-1);$('viewer-next').onclick=()=>moveViewer(1);$('viewer-close').onclick=()=>$('photo-viewer').close();attachSwipe($('viewer-stage'),moveViewer);
+$('photo-viewer').addEventListener('close',()=>{const g=activeGallery;activeGallery=null;$('viewer-image').removeAttribute('src');if(g&&detailGallery&&$('vehicle-dialog').open&&g.vehicle===detailGallery.vehicle)detailGallery.show(g.index);g?.trigger?.focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key)||e.target?.matches?.('input,textarea,select,[contenteditable=true]'))return;const d=e.key==='ArrowLeft'?-1:1;if($('photo-viewer').open){e.preventDefault();moveViewer(d)}else if($('vehicle-dialog').open&&detailGallery){e.preventDefault();detailGallery.show(detailGallery.index+d)}});
+
 function showDetails(v,button){
  lastDetailButton=button;
  const facts=[['Model year',v.year||'Not specified'],['Body style',v.type],['Colour',v.color],['Engine / trim',v.engine],['Mileage',mileage(v)],['Status',v.status],['Vehicle price',price(v)],['Price checked',v.checkedOn||'Not yet verified']];
  $('detail-content').innerHTML=`<img class="detail-image" src="${escapeHTML(imageURL(v.image,v.r2Key))}" alt="${escapeHTML(v.imageAlt||v.name)}"><p id="detail-image-note" class="note">${v.illustration&&!usesR2(v)?'Generic illustration, not a photograph of the requested model.':'Vehicle photo; confirm current condition before purchase.'}</p><h2 id="detail-title">${escapeHTML(v.name)}</h2><p>${escapeHTML(v.description)}</p><dl class="detail-grid">${facts.map(([k,val])=>`<div><dt>${escapeHTML(k)}</dt><dd>${escapeHTML(val)}</dd></div>`).join('')}</dl><p>${escapeHTML(v.notes)}</p><p class="note">Vehicle price excludes transport. One container is planned from Incheon to Laem Chabang, subject to loading confirmation. Onward arrangements are the buyer’s responsibility.</p>`;
- fallbackImage($('detail-content').querySelector('img'),v.image);
- const photos=[{key:v.r2Key,image:v.image,alt:v.imageAlt||v.name},...(v.photos||[])];
- if(photos.length>1){
-  const gallery=document.createElement('div');gallery.className='gallery-controls';gallery.setAttribute('role','group');gallery.setAttribute('aria-label','Vehicle photographs');
-  photos.forEach((photo,index)=>{
-   const control=document.createElement('button');control.type='button';control.className='button outline';control.textContent=`Photo ${index+1}`;control.setAttribute('aria-pressed',String(index===0));
-   control.onclick=()=>{
-    const img=$('detail-content').querySelector('.detail-image');delete img.dataset.fallback;img.src=imageURL(photo.image||v.image,photo.key);img.alt=photo.alt||`${v.name}, photo ${index+1}`;
-    $('detail-image-note').textContent=`Photo ${index+1} of ${photos.length} · Confirm current condition before purchase.`;
-    gallery.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===control)));
-   };gallery.append(control);
-  });$('detail-image-note').after(gallery);
- }
+ const img=$('detail-content').querySelector('.detail-image'),photos=vehiclePhotos(v),stage=document.createElement('div');stage.className='detail-photo-stage';img.before(stage);stage.append(img);
+ const gallery=document.createElement('div');gallery.className='gallery-controls';gallery.setAttribute('role','group');gallery.setAttribute('aria-label','Vehicle photographs');
+ const expand=document.createElement('button');expand.type='button';expand.className='button outline viewer-expand';expand.textContent='Enlarge photo';gallery.append(expand);
+ const controls=photos.map((p,i)=>{const c=document.createElement('button');c.type='button';c.className='button outline';c.textContent=String(i+1);c.setAttribute('aria-label','Photo '+(i+1));c.onclick=()=>detailGallery.show(i);if(photos.length>1)gallery.append(c);return c});
+ const arrow=(label,cls,d)=>{const c=document.createElement('button');c.type='button';c.className='photo-arrow '+cls;c.textContent=d<0?'‹':'›';c.setAttribute('aria-label',label);c.hidden=photos.length<2;c.onclick=()=>detailGallery.show(detailGallery.index+d);stage.append(c)};arrow('Previous photo','prev',-1);arrow('Next photo','next',1);
+ detailGallery={vehicle:v,index:0,show(i){if(!photos.length)return;this.index=photoIndex(i,photos.length);const p=photos[this.index];delete img.dataset.fallback;img.alt=p.alt;img.src=p.url;$('detail-image-note').textContent=(this.index+1)+' / '+photos.length+' · '+(p.illustration?'Illustration, not an actual photo.':'Tap photo to enlarge. Swipe or use arrows.');controls.forEach((c,j)=>c.setAttribute('aria-pressed',String(j===this.index)))}};
+ fallbackImage(img,v.image||'');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge vehicle photo');img.onclick=()=>openPhotoViewer(v,detailGallery.index,img);img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}};expand.onclick=()=>openPhotoViewer(v,detailGallery.index,expand);attachSwipe(stage,d=>detailGallery.show(detailGallery.index+d));$('detail-image-note').after(gallery);detailGallery.show(0);
 
  if(v.sourceUrl&&safeURL(v.sourceUrl)){const a=document.createElement('a');a.href=safeURL(v.sourceUrl);a.target='_blank';a.rel='noopener noreferrer';a.textContent='View original seller listing →';a.className='button outline';$('detail-content').append(a)}
  const ask=document.createElement('button');ask.type='button';ask.className='button';ask.style.marginTop='20px';ask.textContent='Order this vehicle';ask.onclick=()=>{$('vehicle-dialog').close();choose(v)};$('detail-content').append(ask);$('vehicle-dialog').showModal();
 }
 $('close-dialog').onclick=()=>$('vehicle-dialog').close();
-$('vehicle-dialog').addEventListener('close',()=>lastDetailButton?.focus({preventScroll:true}));
+$('vehicle-dialog').addEventListener('close',()=>{detailGallery=null;lastDetailButton?.focus({preventScroll:true})});
 for(const v of vehicles){if(['Sold','Reserved'].includes(v.status))continue;const option=document.createElement('option');option.value=v.id;option.textContent=`${v.year||''} ${v.name} · ${v.color}`;$('vehicle-select').append(option)}
 $('search').addEventListener('input',render);$('sort').addEventListener('change',render);
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
@@ -241,4 +257,4 @@ loadPublicCollection();
  document.getElementById('account-dialog').addEventListener('close',conceal);
 })();
 </script>
-<script>let qaNavVersion=0;async function updateQaNav(){const v=++qaNavVersion;const el=document.getElementById('qa-nav');el.hidden=true;const u=firebase.auth().currentUser;if(!u)return;try{const db=firebase.firestore();const owner=await db.collection('owners').doc(u.uid).get();const q=await db.collection('usedcar_qa_members').doc(u.uid).get();if(v===qaNavVersion&&firebase.auth().currentUser?.uid===u.uid)el.hidden=!(owner.data()?.enabled===true||q?.data()?.enabled===true)}catch(e){console.warn('Q&A access unavailable')}}window.addEventListener('cloud-auth-change',updateQaNav);updateQaNav();</script></body></html>
+<script>let qaNavVersion=0;async function updateQaNav(){const v=++qaNavVersion;const el=document.getElementById('qa-nav');el.hidden=true;const u=firebase.auth().currentUser;if(!u)return;try{const db=firebase.firestore();const owner=await db.collection('owners').doc(u.uid).get();const q=await db.collection('usedcar_qa_members').doc(u.uid).get();if(v===qaNavVersion&&firebase.auth().currentUser?.uid===u.uid)el.hidden=!(owner.data()?.enabled===true||q?.data()?.enabled===true)}catch(e){console.warn('Q&A access unavailable')}}window.addEventListener('cloud-auth-change',updateQaNav);updateQaNav();</script><script src="site-update.js?v=20261213-gallery-1"></script></body></html>
